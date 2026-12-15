@@ -5,18 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rootwork - Garden Planner</title>
 <meta name="claude:search" content="A dark, modern garden planner with sign in and account creation, daily or weekly care streaks, a journal and a fertilizer guide. Browse a library of illustrated plants, add them to your garden, record their environment and container (pot, planter box, raised bed or in the ground), and set watering and fertilizer schedules with upcoming reminders. Flat vector plant art in the style of a minimal plant app. Also known as a plant tracker or garden care calendar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%20160%20160%22%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2237%22%20fill%3D%22%23a8dfb2%22/%3E%3Cpath%20d%3D%22M58%2038V120%22%20stroke%3D%22%231f3d2b%22%20stroke-width%3D%2215%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M58%2046H86C108%2046%20108%2080%2086%2080H58%22%20stroke%3D%22%231f3d2b%22%20stroke-width%3D%2215%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M80%2082C80%20110%2094%20127.5%20124%20127.5C124%20100%20108%2082%2080%2082Z%22%20fill%3D%22%233f8454%22/%3E%3Cpath%20d%3D%22M86%2092C98%20100%20110%20112%20118%20122%22%20stroke%3D%22%23a8dfb2%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0f1a13">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0e1612; --panel:#15211b; --panel2:#1b2a23; --panel3:#22352c; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.14);
-  --text:#ecf2ee; --mute:#8ea698; --faint:#5f7769;
+  --bg:#0f1a13; --panel:#172619; --panel2:#1e3022; --panel3:#273d2c; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.14);
+  --text:#f1efe3; --mute:#98b09a; --faint:#667f6b;
   --accent:#a8dfb2; --accent2:#7bbd8b; --ink:#0f1d16;
   --water:#7cc4e8; --fert:#e9c978; --late:#ee8a78;
   --r:20px;
 }
 *{box-sizing:border-box;margin:0}
+body{background-image:radial-gradient(circle at 90% -10%,rgba(168,223,178,.07),transparent 40%),radial-gradient(circle at -10% 110%,rgba(233,201,120,.05),transparent 40%)}
 html,body{height:100%}
 body{background:var(--bg);color:var(--text);font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
@@ -26,7 +29,7 @@ input,select,textarea{font:inherit;color:inherit}
 /* sidebar */
 #side{position:sticky;top:0;height:100vh;padding:26px 18px;display:flex;flex-direction:column;gap:28px;border-right:1px solid var(--line);background:linear-gradient(180deg,#101b16,#0e1612)}
 .brand{display:flex;align-items:center;gap:12px;padding:0 8px}
-.brand .mark{width:38px;height:38px;border-radius:12px;background:var(--accent);display:grid;place-items:center;color:var(--ink)}
+.brand .mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;overflow:hidden}.brand .mark svg{display:block}
 .brand b{font-size:19px;font-weight:800;letter-spacing:-.02em}
 .brand small{display:block;color:var(--mute);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:-2px}
 #nav{display:flex;flex-direction:column;gap:4px}
@@ -268,11 +271,11 @@ textarea.in{resize:vertical;min-height:80px}
 .prof{display:flex;gap:16px;align-items:center}
 /* auth */
 #auth{position:fixed;inset:0;display:grid;grid-template-columns:1.1fr 1fr;background:var(--bg);overflow:auto;z-index:50}
-.auth-art{padding:38px 44px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;background:radial-gradient(circle at 30% 20%,#1d3327,#0e1612 70%);border-right:1px solid var(--line)}
+.auth-art{padding:38px 44px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;background:radial-gradient(circle at 25% 15%,#2a4a30,#0f1a13 70%);border-right:1px solid var(--line)}
 .auth-art h2{font-size:42px;font-weight:800;letter-spacing:-.035em;line-height:1.05;margin-bottom:12px}
 .auth-art p{color:var(--mute);max-width:42ch;font-size:15px}
 .collage{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:520px;align-self:center;width:100%}
-.ct{border-radius:22px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.ct{border-radius:26px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 20px 40px rgba(0,0,0,.35)}
 .ct svg{display:block;width:100%;height:auto}
 .ct.c1,.ct.c3{transform:translateY(22px)}
 .auth-form{display:grid;place-items:center;padding:32px 24px}
@@ -330,7 +333,7 @@ textarea.in{resize:vertical;min-height:80px}
 <div id="auth" hidden></div>
 <div id="shell" hidden>
   <aside id="side">
-    <div class="brand"><div class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 4-13 14-14 0 9-4 14-12 14"/><path d="M5 19c3-5 6-8 10-10"/></svg></div><div><b>Rootwork</b><small>Garden planner</small></div></div>
+    <div class="brand"><div class="mark"><svg width="38" height="38" viewBox="0 0 160 160"><rect width="160" height="160" rx="37" fill="#a8dfb2"/><path d="M58 38V120" stroke="#1f3d2b" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M58 46H86C108 46 108 80 86 80H58" stroke="#1f3d2b" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 82C80 110 94 127.5 124 127.5C124 100 108 82 80 82Z" fill="#3f8454"/><path d="M86 92C98 100 110 112 118 122" stroke="#a8dfb2" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div><div><b>Rootwork</b><small>Garden planner</small></div></div>
     <nav id="nav"></nav>
     <div class="side-user" id="sideUser" data-tab="settings"></div>
   </aside>
@@ -841,7 +844,7 @@ function renderAuth(){
   const tiles=[['monstera','pot','indoor'],['tomato','bed','outdoor'],['lavender','ground','outdoor'],['basil','box','outdoor']];
   $('#auth').innerHTML=`
   <div class="auth-art">
-    <div class="brand"><div class="mark">${ic('leaf',22)}</div><div><b>Rootwork</b><small>Garden planner</small></div></div>
+    <div class="brand"><div class="mark"><svg width="38" height="38" viewBox="0 0 160 160"><rect width="160" height="160" rx="37" fill="#a8dfb2"/><path d="M58 38V120" stroke="#1f3d2b" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M58 46H86C108 46 108 80 86 80H58" stroke="#1f3d2b" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 82C80 110 94 127.5 124 127.5C124 100 108 82 80 82Z" fill="#3f8454"/><path d="M86 92C98 100 110 112 118 122" stroke="#a8dfb2" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div><div><b>Rootwork</b><small>Garden planner</small></div></div>
     <div class="collage">${tiles.map((t,i)=>`<div class="ct c${i}">${art(t[0],t[1],t[2])}</div>`).join('')}</div>
     <div><h2>Grow with a plan.</h2><p>Track every plant, schedule fertilizer, and build a care streak that keeps your garden thriving.</p></div>
   </div>
